@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odia Ubhimhinye | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Merriweather:wght@300;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS STYLES */
+        :root {
+            --bg-color: #0f172a;       /* Slate 900 */
+            --card-bg: #1e293b;        /* Slate 800 */
+            --text-primary: #f8fafc;   /* Slate 50 */
+            --text-secondary: #94a3b8; /* Slate 400 */
+            --accent: #38bdf8;         /* Sky 400 */
+            --border: #334155;
+            --font-heading: 'Merriweather', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+        }
+
+        /* Typography & Layout */
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+        h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--text-primary); }
+        a { text-decoration: none; color: var(--accent); transition: 0.3s; }
+        a:hover { color: #fff; }
+
+        /* Navigation */
+        nav { padding: 20px 0; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(5px); z-index: 100; }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+        .logo { font-weight: 700; font-size: 1.2rem; letter-spacing: 2px; }
+        .nav-links { list-style: none; display: flex; gap: 25px; }
+        .nav-links a { color: var(--text-secondary); font-size: 0.9rem; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* Hero */
+        .hero { padding: 80px 0; text-align: left; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        .hero h2 { font-size: 1.5rem; color: var(--text-secondary); font-weight: 300; margin-bottom: 30px; }
+        .hero-actions { display: flex; gap: 15px; }
+
+        /* Buttons */
+        .btn { padding: 10px 20px; border-radius: 4px; font-weight: 600; font-size: 0.9rem; }
+        .btn.primary { background: var(--accent); color: var(--bg-color); }
+        .btn.primary:hover { background: #fff; }
+        .btn.secondary { border: 1px solid var(--text-secondary); color: var(--text-secondary); }
+        .btn.secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* Sections */
+        .section-pad { padding: 60px 0; border-bottom: 1px solid var(--border); }
+        .section-title { font-size: 1.8rem; margin-bottom: 30px; border-left: 4px solid var(--accent); padding-left: 15px; }
+
+        /* Grid System */
+        .grid-2-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+
+        /* About & Skills */
+        .education-card, .skills-card { background: var(--card-bg); padding: 25px; border-radius: 8px; border: 1px solid var(--border); }
+        .skill-category { margin-bottom: 15px; }
+        .skill-category strong { color: var(--accent); display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag { background: rgba(56, 189, 248, 0.1); color: var(--accent); padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; }
+        
+        /* Education Specifics */
+        .degree { font-size: 1.1rem; margin-bottom: 5px; }
+        .minor { font-size: 0.9rem; font-style: italic; color: var(--text-secondary); margin-bottom: 5px; }
+        .school { font-weight: 600; }
+        .grad-date { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 15px; }
+        .honors-list ul { margin-left: 20px; margin-top: 5px; color: var(--text-secondary); font-size: 0.9rem; }
+
+        /* Projects */
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .project-card { background: var(--card-bg); padding: 25px; border-radius: 8px; border: 1px solid var(--border); transition: transform 0.2s; }
+        .project-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+        .project-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+        .project-title { font-size: 1.2rem; font-weight: 700; }
+        .project-date { font-size: 0.8rem; color: var(--text-secondary); }
+        .project-role { font-size: 0.9rem; color: var(--accent); margin-bottom: 15px; display: block; }
+        .project-tech { margin-top: 15px; font-size: 0.8rem; color: var(--text-secondary); border-top: 1px solid var(--border); padding-top: 10px; }
+
+        /* Experience Timeline */
+        .timeline-item { margin-bottom: 30px; border-left: 2px solid var(--border); padding-left: 20px; }
+        .exp-role { font-size: 1.2rem; font-weight: 600; color: var(--text-primary); }
+        .exp-company { color: var(--accent); font-weight: 500;}
+        .exp-date { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 10px; display: block; }
+        .exp-list { margin-left: 15px; color: var(--text-secondary); font-size: 0.95rem; }
+        .exp-list li { margin-bottom: 5px; }
+
+        /* Footer */
+        footer { padding: 60px 0; background: var(--card-bg); margin-top: 60px; }
+        .text-center { text-align: center; }
+        .contact-links { margin: 20px 0; }
+        .contact-links a { margin: 0 15px; font-size: 1.1rem; }
+        .copyright { color: var(--text-secondary); font-size: 0.8rem; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid-2-col { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Simplified for mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-content">
+            <span class="logo">O.U.</span>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1 id="hero-name">Loading...</h1>
+            <h2 id="hero-title">Loading...</h2>
+            <div class="hero-actions">
+                <a href="#projects" class="btn primary">View Research & Projects</a>
+                <a href="#contact" class="btn secondary">Contact Me</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section id="about" class="section-pad">
+            <h3 class="section-title">Academic Profile</h3>
+            <div class="grid-2-col">
+                <div class="education-card">
+                    <h4>Education</h4>
+                    <div id="edu-details"></div>
+                </div>
+                <div class="skills-card">
+                    <h4>Technical Proficiencies</h4>
+                    <div id="skills-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="section-pad">
+            <h3 class="section-title">Professional Experience</h3>
+            <div id="experience-list" class="timeline"></div>
+        </section>
+
+        <section id="projects" class="section-pad">
+            <h3 class="section-title">Projects & Research</h3>
+            <div id="project-grid" class="project-grid"></div>
+        </section>
+
+    </main>
+
+    <footer id="contact">
+        <div class="container text-center">
+            <h3>Get in Touch</h3>
+            <div id="contact-info" class="contact-links"></div>
+            <p class="copyright">&copy; 2025 Manold</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. YOUR RESUME DATA ---
+        const portfolioData = {
+          personal: {
+            name: "Odia G. Ubhimhinye",
+            title: "Computer Engineering Student | Embedded Systems & Robotics",
+            email: "odia.ubhimhinye@bison.howard.edu",
+            phone: "+1 (771)-215-9886",
+            linkedin: "https://www.linkedin.com/in/odia-ubhimhinye/",
+            github: "https://github.com/Odia14",
+            location: "Washington, DC"
+          },
+          education: {
+            university: "Howard University",
+            degree: "B.S. Computer Engineering",
+            minor: "Mathematics",
+            graduation: "Expected May 2026",
+            gpa: "3.55/4.0",
+            honors: [
+              "CEA Dean's List (2023-2025)",
+              "Member, National Society of Black Engineers",
+              "Member, Howard University Robotics Organization"
+            ]
+          },
+          skills: {
+            languages: ["C/C++", "Python", "VHDL", "SQL/MySQL", "HTML/CSS"],
+            hardware: ["FPGA", "Raspberry Pi", "Arduino", "HIL (Hardware-in-Loop)"],
+            tools: ["RTDS", "RSCAD", "Vivado", "Microsoft Office"],
+            web_mobile: ["React Native", "AWS", "Database Management"]
+          },
+          experience: [
+            {
+              role: "Facilitator",
+              company: "Amazon Robotics - Howard University Drone Academy",
+              dates: "Summer 2024 & 2025",
+              location: "Washington, DC",
+              description: [
+                "Facilitated the inaugural Duckietown Drone Academy, teaching high school students fundamentals in autonomy, applied physics, and hardware engineering.",
+                "Collaborated with Amazon Robotics and Mass Robotics executives to design curriculum and scheduling for a 1-week intensive camp.",
+                "Programmed drone microcontrollers and integrated sensors into power distribution boards during training sessions.",
+                "Instructed students on soldering power distribution boards and attaching microcontrollers."
+              ]
+            },
+            {
+              role: "Customer Relations Manager",
+              company: "Viva Clinic",
+              dates: "Jan 2022 - Aug 2022",
+              location: "Warri, Nigeria",
+              description: [
+                "Implemented patient database management policy, improving medical staff access to records.",
+                "Utilized Microsoft Access to create pivot tables for streamlined sorting and retrieval of patient data."
+              ]
+            }
+          ],
+          projects: [
+            {
+              title: "Banshee Smart Grid Analysis",
+              role: "Research Project Lead",
+              date: "Spring 2025",
+              tech: ["Python", "Smart Grid", "DERs"],
+              details: [
+                "Performed detailed load flow study evaluating system behavior under different DER integration levels.",
+                "Developed automated control strategies in Python to manage DER integration, reducing manual analysis time by 40%.",
+                "Generated recommendations for optimal siting/sizing that improved system stability by ~15% in simulations."
+              ]
+            },
+            {
+              title: "MediSync Mobile Application",
+              role: "3rd Place - BisonBytes Hackathon",
+              date: "Spring 2024",
+              tech: ["React Native", "AWS", "UI/UX"],
+              details: [
+                "Developed a cross-platform mobile app (Android/iOS) to monitor pandemic symptoms and illness data.",
+                "Oversaw UI/UX design and utilized AWS for back-end data management.",
+                "Designed the database architecture to collect and store localized health information."
+              ]
+            },
+            {
+              title: "FPGA-Based Space Game",
+              role: "VHDL Developer",
+              date: "Spring 2024",
+              tech: ["VHDL", "Vivado", "FPGA", "VGA"],
+              details: [
+                "Programmed an FPGA board in VHDL via Vivado to implement a video game with spaceships, asteroids, and scoring logic.",
+                "Debugged and deployed a VGA-compatible display for real-time gameplay projection."
+              ]
+            },
+            {
+              title: "Hearthy - IoT Heartbeat Monitor",
+              role: "Hardware & Software Developer",
+              date: "Spring 2024",
+              tech: ["Arduino", "React Native", "Sensors"],
+              details: [
+                "Designed an Arduino-based wearable heart rate monitor integrated with a React Native mobile app.",
+                "Developed a low-power sensor system for continuous heart rate tracking."
+              ]
+            },
+            {
+              title: "Smart Home & IoT Research",
+              role: "Student Researcher",
+              date: "2023 - 2024",
+              tech: ["Raspberry Pi", "C", "ADC"],
+              details: [
+                "Built a smart home system using Raspberry Pi and C to automate lighting via sensor signals.",
+                "Developed a server-client ADC communication system between Raspberry Pis to transmit and visualize heart-rate measurements."
+              ]
+            }
+          ]
+        };
+
+        // --- 2. THE SCRIPT TO LOAD DATA ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = portfolioData;
+
+            // 1. Hero Section
+            document.getElementById('hero-name').textContent = data.personal.name;
+            document.getElementById('hero-title').textContent = data.personal.title;
+
+            // 2. Education
+            const eduHTML = `
+                <p class="degree"><strong>${data.education.degree}</strong></p>
+                <p class="minor">Minor in ${data.education.minor}</p>
+                <p class="school">${data.education.university}</p>
+                <p class="grad-date">${data.education.graduation} | GPA: ${data.education.gpa}</p>
+                <div class="honors-list">
+                    <br><strong>Honors & Activities:</strong>
+                    <ul>${data.education.honors.map(h => `<li>${h}</li>`).join('')}</ul>
+                </div>
+            `;
+            document.getElementById('edu-details').innerHTML = eduHTML;
+
+            // 3. Skills
+            const skillCats = {
+                "Languages": data.skills.languages,
+                "Hardware": data.skills.hardware,
+                "Software & Tools": data.skills.tools,
+                "Web & Mobile": data.skills.web_mobile
+            };
+            
+            let skillsHTML = '';
+            for (const [category, items] of Object.entries(skillCats)) {
+                skillsHTML += `
+                    <div class="skill-category">
+                        <strong>${category}</strong>
+                        <div class="skill-tags">
+                            ${items.map(item => `<span class="tag">${item}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            document.getElementById('skills-list').innerHTML = skillsHTML;
+
+            // 4. Experience
+            const expHTML = data.experience.map(job => `
+                <div class="timeline-item">
+                    <div class="exp-role">${job.role}</div>
+                    <span class="exp-company">${job.company}</span>
+                    <span class="exp-date">${job.dates} | ${job.location}</span>
+                    <ul class="exp-list">
+                        ${job.description.map(desc => `<li>${desc}</li>`).join('')}
+                    </ul>
+                </div>
+            `).join('');
+            document.getElementById('experience-list').innerHTML = expHTML;
+
+            // 5. Projects
+            const projHTML = data.projects.map(proj => `
+                <div class="project-card">
+                    <div class="project-header">
+                        <span class="project-title">${proj.title}</span>
+                        <span class="project-date">${proj.date}</span>
+                    </div>
+                    <span class="project-role">${proj.role}</span>
+                    <ul class="exp-list">
+                        ${proj.details.map(d => `<li>${d}</li>`).join('')}
+                    </ul>
+                    <div class="project-tech">
+                        Code: ${proj.tech.join(' • ')}
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('project-grid').innerHTML = projHTML;
+
+            // 6. Contact
+            const contactHTML = `
+                <a href="mailto:${data.personal.email}">Email</a>
+                <a href="${data.personal.linkedin}" target="_blank">LinkedIn</a>
+                <a href="${data.personal.github}" target="_blank">GitHub</a>
+            `;
+            document.getElementById('contact-info').innerHTML = contactHTML;
+        });
+    </script>
+</body>
+</html>
